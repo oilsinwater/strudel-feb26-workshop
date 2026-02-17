@@ -1,0 +1,38 @@
+{
+  "cleanupPeriodDays": 90,
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true",
+    "TRACE_TO_LANGSMITH": "true",
+    "CC_LANGSMITH_API_KEY": "${LANGSMITH_API_KEY}",
+    "CC_LANGSMITH_PROJECT": "global-springer",
+    "CC_LANGSMITH_DEBUG": "true",
+    "API_TIMEOUT_MS": "3000000",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git * main)",
+      "mcp__pencil"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/phil/.claude/statusline-command.sh",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "voicemode@mbailey": true,
+    "personal-assistant@ai-launchpad": true,
+    "linear@claude-plugins-official": true,
+    "serena@claude-plugins-official": true,
+    "research@ai-launchpad": true,
+    "frontend-design@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "provider@claude-provider-plugin": true
+  },
+  "outputStyle": "personal-assistant:Personal Assistant",
+  "spinnerTipsEnabled": true,
+  "alwaysThinkingEnabled": true,
+  "mcpServers": {}
+}

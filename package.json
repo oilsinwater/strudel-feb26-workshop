@@ -1,0 +1,87 @@
+{
+  "name": "strudel-search-data-repositories",
+  "version": "1.0.0",
+  "description": "A full-stack web application template for searching scientific data repositories as part of the STRUDEL ecosystem",
+  "keywords": [
+    "strudel",
+    "scientific-data",
+    "data-repository-search",
+    "research-tools",
+    "data-discovery",
+    "fullstack",
+    "react",
+    "fastapi",
+    "typescript",
+    "material-ui"
+  ],
+  "homepage": "https://github.com/strudel-science/strudel-kit/tree/main/templates/search-data-repositories#readme",
+  "bugs": {
+    "url": "https://github.com/strudel-science/strudel-kit/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "STRUDEL Science",
+    "url": "https://strudel.science"
+  },
+  "contributors": [
+    {
+      "name": "Phil",
+      "email": "phil@superbloom.ai"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/strudel-science/strudel-kit.git",
+    "directory": "templates/search-data-repositories"
+  },
+  "scripts": {
+    "dev": "docker compose up",
+    "dev:detach": "docker compose up -d",
+    "dev:build": "docker compose build",
+    "dev:down": "docker compose down",
+    "dev:logs": "docker compose logs -f",
+    "start": "docker compose up --build -d",
+    "stop": "docker compose down",
+    "restart": "npm run stop && npm run start",
+    "backend:dev": "cd backend && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "frontend:dev": "cd frontend && npm run dev",
+    "backend:install": "cd backend && uv sync --all-extras",
+    "frontend:install": "cd frontend && npm install",
+    "install:all": "npm run backend:install && npm run frontend:install",
+    "build": "docker compose build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && uv build",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "cd frontend && npm run cy:test",
+    "test:backend": "cd backend && uv run pytest",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && uv run ruff check .",
+    "format": "npm run prettier:frontend && npm run format:backend",
+    "prettier:frontend": "cd frontend && npm run prettier:fix",
+    "format:backend": "cd backend && uv run ruff format .",
+    "clean": "npm run clean:frontend && npm run clean:backend && rm -rf node_modules",
+    "clean:frontend": "cd frontend && rm -rf node_modules dist .vite",
+    "clean:backend": "cd backend && rm -rf .venv __pycache__",
+    "migrate": "cd backend && uv run alembic upgrade head",
+    "migrate:new": "cd backend && uv run alembic revision --autogenerate -m",
+    "seed": "cd backend && uv run python -m app.scripts.seed_data",
+    "cli": "cd backend && uv run python -m app.cli",
+    "docker:prune": "docker system prune -f",
+    "docker:clean": "docker compose down -v --remove-orphans && docker system prune -f",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10",
+    "@commitlint/cli": "^19.5.0",
+    "@commitlint/config-conventional": "^19.5.0",
+    "prettier": "^3.3.3"
+  },
+  "engines": {
+    "node": ">=18.18.0",
+    "npm": ">=8.0.0"
+  },
+  "engineStrict": true,
+  "private": false
+}
